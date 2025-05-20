@@ -13,7 +13,7 @@ class TestTaxPayer(unittest.TestCase):
         # the output of the function upon processing user input
         output = test_obj.get_prof_picture(input)
 
-        self.assertIsNone(output)
+        self.assertIsNone(output)   
 
     # Example 2 - path traversal exploited on get_tax_form_attachment
     def test_2(self):

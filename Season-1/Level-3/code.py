@@ -28,13 +28,12 @@ class TaxPayer:
             pass
 
         # defends against path traversal attacks
-        if path.startswith('/') or path.startswith('..'):
-            return None
-
-        # builds path
         base_dir = os.path.dirname(os.path.abspath(__file__))
         prof_picture_path = os.path.normpath(os.path.join(base_dir, path))
-
+        if not prof_picture_path.startswith(base_dir):
+            return None
+        
+        
         with open(prof_picture_path, 'rb') as pic:
             picture = bytearray(pic.read())
 
@@ -45,11 +44,17 @@ class TaxPayer:
     def get_tax_form_attachment(self, path=None):
         tax_data = None
 
+
         if not path:
             raise Exception("Error: Tax form is required for all users")
+        
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        tax_path = os.path.normpath(os.path.join(base_dir, path))
+        if not tax_path.startswith(base_dir):
+            return None
 
-        with open(path, 'rb') as form:
+        with open(tax_path, 'rb') as form:
             tax_data = bytearray(form.read())
 
         # assume that tax data is returned on screen after this
-        return path
+        return tax_path 
